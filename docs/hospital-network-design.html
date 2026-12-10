@@ -1,0 +1,406 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dual Hospital Network Infrastructure</title><style>:root{--bg:#fff;--fg:#1a1d23;--mut:#5b6472;--card:#f5f7fa;--bd:#d8dde5;--ac:#2563eb}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1318;--fg:#e6e9ee;--mut:#9aa4b2;--card:#171c24;--bd:#2a313c;--ac:#6ea0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px}h1{margin:0 0 4px}h2{margin:24px 0 12px}h3{margin:18px 0 8px}
+.sub{color:var(--mut);margin:0 0 16px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+nav button{background:var(--card);color:var(--fg);border:1px solid var(--bd);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}.pg{display:none}.pg.on{display:block}
+section{margin-bottom:28px}.floor{border:1px solid var(--bd);border-radius:10px;margin-bottom:12px;background:var(--card)}
+.fh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--bd)}.fh span{color:var(--mut)}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:12px}
+.room{border:1px dashed var(--bd);border-radius:8px;padding:8px 10px}.room h4{margin:0 0 6px}.closet{background:var(--bg)}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:999px;font-size:13px;border:1px solid var(--bd);background:var(--bg)}
+.v10{border-color:#2563eb}.v20{border-color:#16a34a}.v30{border-color:#d97706}.v40{border-color:#dc2626}.v50{border-color:#7c3aed}.v60{border-color:#0891b2}.v70{border-color:#db2777}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:24px}.stat span{color:var(--mut);font-size:13px}
+.topo{display:flex;flex-direction:column;align-items:center;gap:0;margin:14px 0}.wan{flex-direction:row;justify-content:center}
+.node{border:2px solid var(--ac);border-radius:10px;padding:8px 16px;background:var(--card);text-align:center;font-weight:600}.node small{display:block;font-weight:400;color:var(--mut)}
+.ln{width:2px;height:18px;background:var(--ac)}.wl{width:60px;height:2px}.sws{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;border-top:2px solid var(--ac);padding-top:14px}
+.srv{border-color:#7c3aed}.fw{border-color:#dc2626}.isp{border-color:#d97706}.cs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%}.rt2{display:flex;align-items:center}.hl{width:28px;height:2px;background:#7c3aed;flex-shrink:0}.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--bd)}th{color:var(--mut)}.tot td{font-weight:700}.note{color:var(--mut)}
+pre{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px;overflow:auto;font-size:12px}code{background:var(--card);padding:1px 5px;border-radius:4px}footer{margin-top:30px;color:var(--mut);font-size:13px}a{color:var(--ac)}
+@media(max-width:600px){.wan{flex-direction:column}.wl{width:2px;height:18px}table{font-size:12px}}</style></head><body><main>
+<h1>Dual Hospital Network Infrastructure</h1><p class="sub">Two-site hospital network: VLAN segmentation, ACL security policy, site-to-site IPsec VPN. Built for Cisco Packet Tracer.</p>
+<div class="stats"><div class="stat"><b>59</b><span>PCs total</span></div><div class="stat"><b>45</b><span>Phones total</span></div><div class="stat"><b>33</b><span>Cameras total</span></div><div class="stat"><b>14</b><span>Printers total</span></div><div class="stat"><b>5</b><span>APs total</span></div><div class="stat"><b>2</b><span>Servers total</span></div></div>
+<nav><button class="on" data-p="p1">🏗️ Floor Plan (production sizing)</button><button data-p="p2">🔌 Logical Diagram</button><button data-p="p3">⚙️ Services, VPN &amp; ACLs</button><button data-p="p4">🧷 Port Map &amp; Cabling</button></nav>
+<div <div id="p1" class="pg on"><section><h2>Hospital 1 — Main Site</h2><div class="bld"><div class="floor"><div class="fh"><b>Floor 3</b><span>SW-A3 · IDF-3</span></div><div class="rooms"><div class="room"><h4>Laboratory</h4><span class="chip v20">🖥️ 6 PCs</span><span class="chip v30">☎️ 3 Phones</span><span class="chip v40">📹 3 Cameras</span><span class="chip v70">🖨️ 1 Printer</span></div><div class="room"><h4>Pharmacy</h4><span class="chip v20">🖥️ 4 PCs</span><span class="chip v30">☎️ 3 Phones</span><span class="chip v40">📹 3 Cameras</span><span class="chip v70">🖨️ 1 Printer</span></div><div class="room closet"><h4>IDF-3 (wiring closet)</h4><span class="chip v60">📶 1 AP</span><span class="chip v40">📹 1 Camera</span> (corridor)<span class="chip">🔋 UPS (rack)</span><span class="chip">🗃️ patch panel</span></div></div></div><div class="floor"><div class="fh"><b>Floor 2</b><span>SW-A2 · IDF-2</span></div><div class="rooms"><div class="room"><h4>Consultation</h4><span class="chip v20">🖥️ 8 PCs</span><span class="chip v30">☎️ 8 Phones</span><span class="chip v40">📹 2 Cameras</span><span class="chip v70">🖨️ 2 Printers</span></div><div class="room"><h4>Emergency</h4><span class="chip v20">🖥️ 6 PCs</span><span class="chip v30">☎️ 4 Phones</span><span class="chip v40">📹 4 Cameras</span><span class="chip v70">🖨️ 1 Printer</span></div><div class="room closet"><h4>IDF-2 (wiring closet)</h4><span class="chip v60">📶 1 AP</span><span class="chip">🔋 UPS (rack)</span><span class="chip">🗃️ patch panel</span></div></div></div><div class="floor"><div class="fh"><b>Floor 1</b><span>SW-A1 · MDF · R1 + FW-H1 + SW-C1 + SRV-H1</span></div><div class="rooms"><div class="room"><h4>Reception</h4><span class="chip v10">🖥️ 6 PCs</span><span class="chip v30">☎️ 6 Phones</span><span class="chip v40">📹 3 Cameras</span><span class="chip v70">🖨️ 2 Printers</span></div><div class="room"><h4>Nursing</h4><span class="chip v20">🖥️ 8 PCs</span><span class="chip v30">☎️ 4 Phones</span><span class="chip v40">📹 3 Cameras</span><span class="chip v70">🖨️ 1 Printer</span></div><div class="room closet"><h4>MDF (wiring closet)</h4><span class="chip v60">📶 1 AP</span><span class="chip v40">📹 1 Camera</span> (corridor)<span class="chip v50">🗄️ SRV-H1 · 192.168.50.10 (on core)</span><span class="chip">🔌 R1 edge router</span><span class="chip">🛡️ FW-H1 firewall</span><span class="chip">⚡ SW-C1 core</span><span class="chip">📡 ISP-A + ISP-B demarc</span><span class="chip">🔋 UPS (rack)</span><span class="chip">🗃️ patch panels</span></div></div></div></div></section><section><h2>Hospital 2 — Branch Site</h2><div class="bld"><div class="floor"><div class="fh"><b>Floor 2</b><span>SW-B2 · IDF-2</span></div><div class="rooms"><div class="room"><h4>Consultation</h4><span class="chip v20">🖥️ 6 PCs</span><span class="chip v30">☎️ 6 Phones</span><span class="chip v40">📹 2 Cameras</span><span class="chip v70">🖨️ 2 Printers</span></div><div class="room"><h4>Emergency</h4><span class="chip v20">🖥️ 4 PCs</span><span class="chip v30">☎️ 3 Phones</span><span class="chip v40">📹 3 Cameras</span><span class="chip v70">🖨️ 1 Printer</span></div><div class="room"><h4>Pharmacy</h4><span class="chip v20">🖥️ 3 PCs</span><span class="chip v30">☎️ 2 Phones</span><span class="chip v40">📹 2 Cameras</span><span class="chip v70">🖨️ 1 Printer</span></div><div class="room closet"><h4>IDF-2 (wiring closet)</h4><span class="chip v60">📶 1 AP</span><span class="chip">🔋 UPS (rack)</span><span class="chip">🗃️ patch panel</span></div></div></div><div class="floor"><div class="fh"><b>Floor 1</b><span>SW-B1 · MDF · R2 + FW-H2 + SW-C2 + SRV-H2</span></div><div class="rooms"><div class="room"><h4>Reception</h4><span class="chip v10">🖥️ 4 PCs</span><span class="chip v30">☎️ 4 Phones</span><span class="chip v40">📹 3 Cameras</span><span class="chip v70">🖨️ 1 Printer</span></div><div class="room"><h4>Laboratory</h4><span class="chip v20">🖥️ 4 PCs</span><span class="chip v30">☎️ 2 Phones</span><span class="chip v40">📹 2 Cameras</span><span class="chip v70">🖨️ 1 Printer</span></div><div class="room closet"><h4>MDF (wiring closet)</h4><span class="chip v60">📶 1 AP</span><span class="chip v40">📹 1 Camera</span> (corridor)<span class="chip v50">🗄️ SRV-H2 · 172.16.50.10 (on core)</span><span class="chip">🔌 R2 edge router</span><span class="chip">🛡️ FW-H2 firewall</span><span class="chip">⚡ SW-C2 core</span><span class="chip">📡 ISP-A + ISP-B demarc</span><span class="chip">🔋 UPS (rack)</span><span class="chip">🗃️ patch panels</span></div></div></div></div></section></div><div id="p2" class="pg"><section><h2>Hospital 1 — Main Site</h2><div class="stats"><div class="stat"><b>38</b><span>PCs</span></div><div class="stat"><b>28</b><span>Phones</span></div><div class="stat"><b>20</b><span>Cameras</span></div><div class="stat"><b>8</b><span>Printers</span></div><div class="stat"><b>3</b><span>APs</span></div><div class="stat"><b>1</b><span>Servers</span></div></div><div class="topo"><div class="row"><div class="node isp">ISP-A<small>primary</small></div><div class="node isp">ISP-B<small>backup</small></div></div><div class="ln"></div><div class="node rt">R1<small>Cisco 2911 · edge · dual-ISP failover</small></div><div class="ln"></div><div class="node fw">FW-H1<small>ASA 5506-X · firewall / NAT</small></div><div class="ln"></div><div class="cs"><div></div><div class="node core">SW-C1<small>L3 core · 3560</small></div><div class="rt2"><div class="hl"></div><div class="node srv">SRV-H1<small>192.168.50.10 · VLAN 50 · Fa0/1<br>DHCP · DNS · HTTP · Syslog · AAA</small></div></div></div><div class="ln"></div><div class="sws"><div class="node sw">SW-A3<small>2960 · Floor 3 · 26 devices</small></div><div class="node sw">SW-A2<small>2960 · Floor 2 · 36 devices</small></div><div class="node sw">SW-A1<small>2960 · Floor 1 · 36 devices</small></div></div></div><table><tr><th>VLAN</th><th>Name</th><th>Endpoints</th></tr><tr><td><span class="chip v10">VLAN 10</span></td><td>Admin</td><td>6</td></tr><tr><td><span class="chip v20">VLAN 20</span></td><td>Medical</td><td>32</td></tr><tr><td><span class="chip v30">VLAN 30</span></td><td>VoIP</td><td>28</td></tr><tr><td><span class="chip v40">VLAN 40</span></td><td>CCTV</td><td>20</td></tr><tr><td><span class="chip v50">VLAN 50</span></td><td>Servers</td><td>1</td></tr><tr><td><span class="chip v60">VLAN 60</span></td><td>WiFi</td><td>3</td></tr><tr><td><span class="chip v70">VLAN 70</span></td><td>Printers</td><td>8</td></tr><tr class="tot"><td colspan=2>Total</td><td>98</td></tr></table><h3>Devices per access switch</h3><table><tr><th>Switch</th><th>Floor</th><th>Devices</th></tr><tr><td>SW-A3</td><td>3</td><td>26</td></tr><tr><td>SW-A2</td><td>2</td><td>36</td></tr><tr><td>SW-A1</td><td>1</td><td>36</td></tr></table></section><section><h2>Hospital 2 — Branch Site</h2><div class="stats"><div class="stat"><b>21</b><span>PCs</span></div><div class="stat"><b>17</b><span>Phones</span></div><div class="stat"><b>13</b><span>Cameras</span></div><div class="stat"><b>6</b><span>Printers</span></div><div class="stat"><b>2</b><span>APs</span></div><div class="stat"><b>1</b><span>Servers</span></div></div><div class="topo"><div class="row"><div class="node isp">ISP-A<small>primary</small></div><div class="node isp">ISP-B<small>backup</small></div></div><div class="ln"></div><div class="node rt">R2<small>Cisco 2911 · edge · dual-ISP failover</small></div><div class="ln"></div><div class="node fw">FW-H2<small>ASA 5506-X · firewall / NAT</small></div><div class="ln"></div><div class="cs"><div></div><div class="node core">SW-C2<small>L3 core · 3560</small></div><div class="rt2"><div class="hl"></div><div class="node srv">SRV-H2<small>172.16.50.10 · VLAN 50 · Fa0/1<br>DHCP · DNS · HTTP · Syslog · AAA</small></div></div></div><div class="ln"></div><div class="sws"><div class="node sw">SW-B2<small>2960 · Floor 2 · 36 devices</small></div><div class="node sw">SW-B1<small>2960 · Floor 1 · 24 devices</small></div></div></div><table><tr><th>VLAN</th><th>Name</th><th>Endpoints</th></tr><tr><td><span class="chip v10">VLAN 10</span></td><td>Admin</td><td>4</td></tr><tr><td><span class="chip v20">VLAN 20</span></td><td>Medical</td><td>17</td></tr><tr><td><span class="chip v30">VLAN 30</span></td><td>VoIP</td><td>17</td></tr><tr><td><span class="chip v40">VLAN 40</span></td><td>CCTV</td><td>13</td></tr><tr><td><span class="chip v50">VLAN 50</span></td><td>Servers</td><td>1</td></tr><tr><td><span class="chip v60">VLAN 60</span></td><td>WiFi</td><td>2</td></tr><tr><td><span class="chip v70">VLAN 70</span></td><td>Printers</td><td>6</td></tr><tr class="tot"><td colspan=2>Total</td><td>60</td></tr></table><h3>Devices per access switch</h3><table><tr><th>Switch</th><th>Floor</th><th>Devices</th></tr><tr><td>SW-B2</td><td>2</td><td>36</td></tr><tr><td>SW-B1</td><td>1</td><td>24</td></tr></table></section><section><h2>Site-to-Site WAN (IPsec VPN)</h2><div class="room"><b>R1</b> Gi0/0 203.0.113.2 &#8596; <b>R2</b> Gi0/0 203.0.113.6, tunnel over the ISP-A path (simulated internet 100.64.0.0/30).</div><p>There is no private WAN link. R1 and R2 build an encrypted IPsec tunnel across the ISPs (IKE AES-256/SHA/DH2, ESP AES-256 + SHA-HMAC). Only 192.168.0.0/16 &#8596; 172.16.0.0/16 traffic is encrypted; internet traffic is NATed normally. In production the tunnel would terminate on the firewalls; Packet Tracer's ASA lacks the VPN features, so the routers do it here (securityk9 package).</p></section></div><div id="p3" class="pg"><section>
+<h2>Addressing</h2>
+<table><tr><th>Link</th><th>Hospital 1</th><th>Hospital 2</th></tr>
+<tr><td>LAN VLAN N</td><td>192.168.N.0/24</td><td>172.16.N.0/24</td></tr>
+<tr><td>Servers VLAN 50</td><td>server .10, PBX .5, NVR .20, backup .30</td><td>same host IDs</td></tr>
+<tr><td>ISP-A to edge router</td><td>203.0.113.0/30 (R1 .2)</td><td>203.0.113.4/30 (R2 .6)</td></tr>
+<tr><td>ISP-B to edge router</td><td>198.51.100.0/30 (R1 .2)</td><td>198.51.100.4/30 (R2 .6)</td></tr>
+<tr><td>Router to ASA (outside)</td><td>10.10.1.0/30</td><td>10.10.3.0/30</td></tr>
+<tr><td>ASA (inside) to core</td><td>10.10.2.0/30</td><td>10.10.4.0/30</td></tr>
+<tr><td>Simulated internet (ISP-A &#8596; ISP-A2)</td><td colspan="2">100.64.0.0/30</td></tr></table>
+<h2>Services (per site)</h2>
+<table><tr><th>Service</th><th>Where</th><th>Notes</th></tr>
+<tr><td>DHCP, DNS, HTTP, Syslog, AAA (RADIUS), NTP</td><td>Site server (.10)</td><td>DHCP relayed with <code>ip helper-address</code> on each SVI; core syncs time from the server</td></tr>
+<tr><td>VoIP</td><td>PBX (Cisco 2811, CME), .5</td><td>VoIP pool carries option 150 (TFTP = PBX); extensions 101-103</td></tr>
+<tr><td>Video surveillance</td><td>NVR, .20</td><td>Cameras reach only the NVR (and syslog)</td></tr>
+<tr><td>Backup</td><td>Backup server, .30</td><td>Server VLAN</td></tr></table>
+<h2>Site-to-site IPsec VPN</h2>
+<table><tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>Peers</td><td>R1 203.0.113.2 &#8596; R2 203.0.113.6 (via ISP-A)</td></tr>
+<tr><td>IKE phase 1</td><td>AES-256, SHA, pre-shared key, DH group 2, lifetime 86400</td></tr>
+<tr><td>IPsec phase 2</td><td>ESP AES-256 + ESP-SHA-HMAC (TS-HOSP)</td></tr>
+<tr><td>Crypto ACL (101)</td><td>192.168.0.0/16 &#8596; 172.16.0.0/16</td></tr>
+<tr><td>NAT exemption (ACL 110)</td><td>Denies inter-site traffic first, then permits NAT overload, so VPN traffic keeps its private addresses</td></tr></table>
+<p>Limits: the tunnel lives on ISP-A only. If ISP-A fails, internet can fall back to ISP-B through a floating route (AD 250), but the VPN would need a second peer over ISP-B (not built).</p>
+<h2>Inter-VLAN ACLs (SW-C1; SW-C2 identical with 172.16.x), inbound on each SVI</h2>
+<table><tr><th>ACL</th><th>VLAN</th><th>Rules, in order</th></tr>
+<tr><td>ACL-ADMIN</td><td>10</td><td>permit DHCP (bootps); DNS and HTTP to the server; ICMP to VLAN 50; any to Printers VLAN 70; any to NVR (.20); <b>deny</b> the rest of VLAN 50; permit any</td></tr>
+<tr><td>ACL-MEDICAL</td><td>20</td><td>permit DHCP; DNS and HTTP to the server; <b>deny</b> all of VLAN 50 (includes the NVR); permit any</td></tr>
+<tr><td>ACL-VOIP</td><td>30</td><td>permit DHCP; DNS to the server; TCP 2000 (SCCP) and TFTP to the PBX; <b>deny</b> the rest of VLAN 50; permit intra-VLAN 30</td></tr>
+<tr><td>ACL-CCTV</td><td>40</td><td>permit DHCP; any to the NVR; syslog (UDP 514) to the server; implicit deny for everything else</td></tr>
+<tr><td>ACL-WIFI</td><td>60</td><td>permit DHCP; DNS to the server; <b>deny</b> the whole internal /16; permit any (internet)</td></tr>
+<tr><td>ACL-PRINT</td><td>70</td><td>permit DHCP; permit only established TCP replies back to Admin VLAN 10; implicit deny otherwise</td></tr></table>
+<h2>Why each exception exists</h2>
+<p>Every ACL ends in a deny for the Servers VLAN, so each service a VLAN needs is opened explicitly and kept as narrow as possible.</p>
+<table><tr><th>Exception</th><th>Reason</th></tr>
+<tr><td>DHCP (UDP bootps) permitted in every ACL</td><td>Clients get addresses from the server in VLAN 50 through the relay. Without it nothing gets an IP once the ACL is applied.</td></tr>
+<tr><td>DNS (UDP 53) and HTTP (TCP 80) to the server</td><td>Name resolution and the intranet page. Medical and Admin need them; nothing else on the server is needed.</td></tr>
+<tr><td>Admin: ICMP to VLAN 50</td><td>Lets IT staff test connectivity to servers (ping) without opening other services.</td></tr>
+<tr><td>Admin: full access to Printers and NVR</td><td>Staff print, and security/IT staff view recordings. Medical is blocked from the NVR on purpose: clinical users have no need for camera footage.</td></tr>
+<tr><td>VoIP: TCP 2000 and TFTP to the PBX</td><td>SCCP is the phone-to-CME signalling protocol; TFTP delivers phone config (DHCP option 150). Without them phones do not register.</td></tr>
+<tr><td>VoIP: permit intra-VLAN 30</td><td>Phone-to-phone media (RTP) stays inside VLAN 30 after the call is set up.</td></tr>
+<tr><td>CCTV: any to the NVR; syslog to the server</td><td>Cameras only push video to the NVR and send logs. They cannot reach anything else, so a compromised camera is contained.</td></tr>
+<tr><td>WiFi: internet only</td><td>Guest/WiFi traffic can resolve DNS and browse, but is denied to the whole internal range.</td></tr>
+<tr><td>Printers: established TCP to Admin only</td><td>Printers answer print sessions started by Admin and never start connections themselves.</td></tr>
+<tr><td>Firewall: ICMP, UDP 514, UDP 53 between sites</td><td>Only management-grade traffic crosses the VPN: ping for health checks, syslog to central logging, DNS between the two servers. Clinical and camera networks stay local.</td></tr>
+<tr><td>NAT exemption for inter-site traffic</td><td>VPN traffic must keep its real addresses to match the crypto ACL; otherwise it would be NATed and never enter the tunnel.</td></tr></table>
+<h2>Verification results</h2>
+<table><tr><th>Test</th><th>Result</th></tr>
+<tr><td>IKE phase 1 on R1</td><td>QM_IDLE / ACTIVE</td></tr>
+<tr><td>IPsec counters on R1</td><td>6 encapsulated, 6 decapsulated</td></tr>
+<tr><td>SRV-H2 to SRV-H1 (192.168.50.10) through the tunnel</td><td>4/4 replies (TTL 122)</td></tr>
+<tr><td>SRV-H2 to internet (9.9.9.9), NAT overload</td><td>Success</td></tr>
+<tr><td>H2 Medical PC to H2 NVR</td><td>Blocked (destination unreachable)</td></tr>
+<tr><td>H1 Admin PC to NVR / H1 Medical PC to NVR</td><td>Allowed (4/4 replies) / blocked (destination host unreachable from the SVI)</td></tr>
+<tr><td>H2 IP phones (after VPN change)</td><td>3/3 registered on PBX-H2, extensions 101-103</td></tr>
+<tr><td>H2 DHCP, core NTP</td><td>Leases from 172.16.x pools; NTP synchronized to 172.16.50.10</td></tr></table>
+<p>The first ping of a flow can time out while ARP resolves or IKE negotiates; later packets succeed. ISP failover was not tested. The tunnel is brought up by traffic initiated from Hospital 1.</p>
+</section></div><div id="p4" class="pg"><section><h2>Infrastructure Links</h2><p class="note">Use Packet Tracer's automatic cable type. ISP-A and ISP-B are shared routers serving both hospitals; ISP-A and ISP-A2 are joined by 100.64.0.0/30 (the simulated internet that carries the VPN).</p><h3>Hospital 1 — Main Site</h3><table><tr><th>From</th><th>To</th><th>Subnet / VLANs</th></tr><tr><td>ISP-A Gi0/0</td><td>R1 Gi0/0</td><td>203.0.113.0/30</td></tr><tr><td>ISP-B Gi0/0</td><td>R1 Gi0/1</td><td>198.51.100.0/30</td></tr><tr><td>R1 Gi0/2</td><td>FW-H1 Gi1/1</td><td>10.10.1.0/30</td></tr><tr><td>FW-H1 Gi1/2</td><td>SW-C1 Fa0/24 (routed)</td><td>10.10.2.0/30</td></tr><tr><td>SW-C1 Fa0/1 (access VLAN 50)</td><td>SRV-H1</td><td>192.168.50.0/24</td></tr><tr><td>SW-C1 Fa0/2 (trunk)</td><td>SW-A1 Gi0/1</td><td>VLANs 10-70</td></tr><tr><td>SW-C1 Fa0/3 (trunk)</td><td>SW-A2 Gi0/1</td><td>VLANs 10-70</td></tr><tr><td>SW-C1 Fa0/4 (trunk)</td><td>SW-A3 Gi0/1</td><td>VLANs 10-70</td></tr></table><h3>Hospital 2 — Branch Site</h3><table><tr><th>From</th><th>To</th><th>Subnet / VLANs</th></tr><tr><td>ISP-A2 Gi0/0</td><td>R2 Gi0/0</td><td>203.0.113.4/30</td></tr><tr><td>ISP-B2 Gi0/0</td><td>R2 Gi0/1</td><td>198.51.100.4/30</td></tr><tr><td>R2 Gi0/2</td><td>FW-H2 Gi1/1</td><td>10.10.3.0/30</td></tr><tr><td>FW-H2 Gi1/2</td><td>SW-C2 Fa0/24 (routed)</td><td>10.10.4.0/30</td></tr><tr><td>SW-C2 Fa0/1 (access VLAN 50)</td><td>SRV-H2</td><td>172.16.50.0/24</td></tr><tr><td>SW-C2 Fa0/2 (trunk)</td><td>SW-B1 Gi0/1</td><td>VLANs 10-70</td></tr><tr><td>SW-C2 Fa0/3 (trunk)</td><td>SW-B2 Gi0/1</td><td>VLANs 10-70</td></tr></table><h3>Site-to-site WAN (VPN)</h3><table><tr><th>From</th><th>To</th><th>Subnet</th></tr><tr><td>R1 Gi0/0 (ISP-A side)</td><td>R2 Gi0/0 (ISP-A side)</td><td>IPsec tunnel over 100.64.0.0/30 simulated internet; no direct cable</td></tr></table></section><section><h2>Access Switch Port Map (Packet Tracer build)</h2><p class="note">Representative build: per room 2 PCs, 1 phone, 1 camera, 1 printer, plus the floor AP. It fits a 24-port 2960. The Floor Plan tab shows production sizing, which needs a second access switch per floor. Uplink is always Gi0/1 (trunk). Unused ports are shut down.</p><h3>SW-A1 — Hospital 1, Floor 1</h3><table><tr><th>Ports</th><th>Device</th><th>VLAN</th><th>Room</th></tr><tr><td>Fa0/1-2</td><td>PC</td><td><span class="chip v10">VLAN 10</span></td><td>Reception</td></tr><tr><td>Fa0/3</td><td>Phone</td><td><span class="chip v30">VLAN 30</span></td><td>Reception</td></tr><tr><td>Fa0/4</td><td>Camera</td><td><span class="chip v40">VLAN 40</span></td><td>Reception</td></tr><tr><td>Fa0/5</td><td>Printer</td><td><span class="chip v70">VLAN 70</span></td><td>Reception</td></tr><tr><td>Fa0/6-7</td><td>PC</td><td><span class="chip v20">VLAN 20</span></td><td>Nursing</td></tr><tr><td>Fa0/8</td><td>Phone</td><td><span class="chip v30">VLAN 30</span></td><td>Nursing</td></tr><tr><td>Fa0/9</td><td>Camera</td><td><span class="chip v40">VLAN 40</span></td><td>Nursing</td></tr><tr><td>Fa0/10</td><td>Printer</td><td><span class="chip v70">VLAN 70</span></td><td>Nursing</td></tr><tr><td>Fa0/11</td><td>AP</td><td><span class="chip v60">VLAN 60</span></td><td>Ceiling / corridor</td></tr><tr><td>Gi0/1</td><td>Uplink to SW-C1</td><td>Trunk</td><td>—</td></tr><tr><td>Fa0/12-24</td><td>Unused</td><td>Shutdown</td><td>—</td></tr></table><pre>enable
+conf t
+hostname SW-A1
+vlan 10
+ name Admin
+vlan 20
+ name Medical
+vlan 30
+ name VoIP
+vlan 40
+ name CCTV
+vlan 50
+ name Servers
+vlan 60
+ name WiFi
+vlan 70
+ name Printers
+exit
+interface gi0/1
+ switchport mode trunk
+exit
+interface range fa0/1 - 2
+ switchport mode access
+ switchport access vlan 10
+exit
+interface fa0/3
+ switchport mode access
+ switchport access vlan 30
+exit
+interface fa0/4
+ switchport mode access
+ switchport access vlan 40
+exit
+interface fa0/5
+ switchport mode access
+ switchport access vlan 70
+exit
+interface range fa0/6 - 7
+ switchport mode access
+ switchport access vlan 20
+exit
+interface fa0/8
+ switchport mode access
+ switchport access vlan 30
+exit
+interface fa0/9
+ switchport mode access
+ switchport access vlan 40
+exit
+interface fa0/10
+ switchport mode access
+ switchport access vlan 70
+exit
+interface fa0/11
+ switchport mode access
+ switchport access vlan 60
+exit
+interface range fa0/12 - 24
+ shutdown
+exit
+end
+wr</pre><h3>SW-A2 — Hospital 1, Floor 2</h3><table><tr><th>Ports</th><th>Device</th><th>VLAN</th><th>Room</th></tr><tr><td>Fa0/1-2</td><td>PC</td><td><span class="chip v20">VLAN 20</span></td><td>Consultation</td></tr><tr><td>Fa0/3</td><td>Phone</td><td><span class="chip v30">VLAN 30</span></td><td>Consultation</td></tr><tr><td>Fa0/4</td><td>Camera</td><td><span class="chip v40">VLAN 40</span></td><td>Consultation</td></tr><tr><td>Fa0/5</td><td>Printer</td><td><span class="chip v70">VLAN 70</span></td><td>Consultation</td></tr><tr><td>Fa0/6-7</td><td>PC</td><td><span class="chip v20">VLAN 20</span></td><td>Emergency</td></tr><tr><td>Fa0/8</td><td>Phone</td><td><span class="chip v30">VLAN 30</span></td><td>Emergency</td></tr><tr><td>Fa0/9</td><td>Camera</td><td><span class="chip v40">VLAN 40</span></td><td>Emergency</td></tr><tr><td>Fa0/10</td><td>Printer</td><td><span class="chip v70">VLAN 70</span></td><td>Emergency</td></tr><tr><td>Fa0/11</td><td>AP</td><td><span class="chip v60">VLAN 60</span></td><td>Ceiling / corridor</td></tr><tr><td>Gi0/1</td><td>Uplink to SW-C1</td><td>Trunk</td><td>—</td></tr><tr><td>Fa0/12-24</td><td>Unused</td><td>Shutdown</td><td>—</td></tr></table><pre>enable
+conf t
+hostname SW-A2
+vlan 10
+ name Admin
+vlan 20
+ name Medical
+vlan 30
+ name VoIP
+vlan 40
+ name CCTV
+vlan 50
+ name Servers
+vlan 60
+ name WiFi
+vlan 70
+ name Printers
+exit
+interface gi0/1
+ switchport mode trunk
+exit
+interface range fa0/1 - 2
+ switchport mode access
+ switchport access vlan 20
+exit
+interface fa0/3
+ switchport mode access
+ switchport access vlan 30
+exit
+interface fa0/4
+ switchport mode access
+ switchport access vlan 40
+exit
+interface fa0/5
+ switchport mode access
+ switchport access vlan 70
+exit
+interface range fa0/6 - 7
+ switchport mode access
+ switchport access vlan 20
+exit
+interface fa0/8
+ switchport mode access
+ switchport access vlan 30
+exit
+interface fa0/9
+ switchport mode access
+ switchport access vlan 40
+exit
+interface fa0/10
+ switchport mode access
+ switchport access vlan 70
+exit
+interface fa0/11
+ switchport mode access
+ switchport access vlan 60
+exit
+interface range fa0/12 - 24
+ shutdown
+exit
+end
+wr</pre><h3>SW-A3 — Hospital 1, Floor 3</h3><table><tr><th>Ports</th><th>Device</th><th>VLAN</th><th>Room</th></tr><tr><td>Fa0/1-2</td><td>PC</td><td><span class="chip v20">VLAN 20</span></td><td>Laboratory</td></tr><tr><td>Fa0/3</td><td>Phone</td><td><span class="chip v30">VLAN 30</span></td><td>Laboratory</td></tr><tr><td>Fa0/4</td><td>Camera</td><td><span class="chip v40">VLAN 40</span></td><td>Laboratory</td></tr><tr><td>Fa0/5</td><td>Printer</td><td><span class="chip v70">VLAN 70</span></td><td>Laboratory</td></tr><tr><td>Fa0/6-7</td><td>PC</td><td><span class="chip v20">VLAN 20</span></td><td>Pharmacy</td></tr><tr><td>Fa0/8</td><td>Phone</td><td><span class="chip v30">VLAN 30</span></td><td>Pharmacy</td></tr><tr><td>Fa0/9</td><td>Camera</td><td><span class="chip v40">VLAN 40</span></td><td>Pharmacy</td></tr><tr><td>Fa0/10</td><td>Printer</td><td><span class="chip v70">VLAN 70</span></td><td>Pharmacy</td></tr><tr><td>Fa0/11</td><td>AP</td><td><span class="chip v60">VLAN 60</span></td><td>Ceiling / corridor</td></tr><tr><td>Gi0/1</td><td>Uplink to SW-C1</td><td>Trunk</td><td>—</td></tr><tr><td>Fa0/12-24</td><td>Unused</td><td>Shutdown</td><td>—</td></tr></table><pre>enable
+conf t
+hostname SW-A3
+vlan 10
+ name Admin
+vlan 20
+ name Medical
+vlan 30
+ name VoIP
+vlan 40
+ name CCTV
+vlan 50
+ name Servers
+vlan 60
+ name WiFi
+vlan 70
+ name Printers
+exit
+interface gi0/1
+ switchport mode trunk
+exit
+interface range fa0/1 - 2
+ switchport mode access
+ switchport access vlan 20
+exit
+interface fa0/3
+ switchport mode access
+ switchport access vlan 30
+exit
+interface fa0/4
+ switchport mode access
+ switchport access vlan 40
+exit
+interface fa0/5
+ switchport mode access
+ switchport access vlan 70
+exit
+interface range fa0/6 - 7
+ switchport mode access
+ switchport access vlan 20
+exit
+interface fa0/8
+ switchport mode access
+ switchport access vlan 30
+exit
+interface fa0/9
+ switchport mode access
+ switchport access vlan 40
+exit
+interface fa0/10
+ switchport mode access
+ switchport access vlan 70
+exit
+interface fa0/11
+ switchport mode access
+ switchport access vlan 60
+exit
+interface range fa0/12 - 24
+ shutdown
+exit
+end
+wr</pre><h3>SW-B1 — Hospital 2, Floor 1</h3><table><tr><th>Ports</th><th>Device</th><th>VLAN</th><th>Room</th></tr><tr><td>Fa0/1-2</td><td>PC</td><td><span class="chip v10">VLAN 10</span></td><td>Reception</td></tr><tr><td>Fa0/3</td><td>Phone</td><td><span class="chip v30">VLAN 30</span></td><td>Reception</td></tr><tr><td>Fa0/4</td><td>Camera</td><td><span class="chip v40">VLAN 40</span></td><td>Reception</td></tr><tr><td>Fa0/5</td><td>Printer</td><td><span class="chip v70">VLAN 70</span></td><td>Reception</td></tr><tr><td>Fa0/6-7</td><td>PC</td><td><span class="chip v20">VLAN 20</span></td><td>Laboratory</td></tr><tr><td>Fa0/8</td><td>Phone</td><td><span class="chip v30">VLAN 30</span></td><td>Laboratory</td></tr><tr><td>Fa0/9</td><td>Camera</td><td><span class="chip v40">VLAN 40</span></td><td>Laboratory</td></tr><tr><td>Fa0/10</td><td>Printer</td><td><span class="chip v70">VLAN 70</span></td><td>Laboratory</td></tr><tr><td>Fa0/11</td><td>AP</td><td><span class="chip v60">VLAN 60</span></td><td>Ceiling / corridor</td></tr><tr><td>Gi0/1</td><td>Uplink to SW-C2</td><td>Trunk</td><td>—</td></tr><tr><td>Fa0/12-24</td><td>Unused</td><td>Shutdown</td><td>—</td></tr></table><pre>enable
+conf t
+hostname SW-B1
+vlan 10
+ name Admin
+vlan 20
+ name Medical
+vlan 30
+ name VoIP
+vlan 40
+ name CCTV
+vlan 50
+ name Servers
+vlan 60
+ name WiFi
+vlan 70
+ name Printers
+exit
+interface gi0/1
+ switchport mode trunk
+exit
+interface range fa0/1 - 2
+ switchport mode access
+ switchport access vlan 10
+exit
+interface fa0/3
+ switchport mode access
+ switchport access vlan 30
+exit
+interface fa0/4
+ switchport mode access
+ switchport access vlan 40
+exit
+interface fa0/5
+ switchport mode access
+ switchport access vlan 70
+exit
+interface range fa0/6 - 7
+ switchport mode access
+ switchport access vlan 20
+exit
+interface fa0/8
+ switchport mode access
+ switchport access vlan 30
+exit
+interface fa0/9
+ switchport mode access
+ switchport access vlan 40
+exit
+interface fa0/10
+ switchport mode access
+ switchport access vlan 70
+exit
+interface fa0/11
+ switchport mode access
+ switchport access vlan 60
+exit
+interface range fa0/12 - 24
+ shutdown
+exit
+end
+wr</pre><h3>SW-B2 — Hospital 2, Floor 2</h3><table><tr><th>Ports</th><th>Device</th><th>VLAN</th><th>Room</th></tr><tr><td>Fa0/1-2</td><td>PC</td><td><span class="chip v20">VLAN 20</span></td><td>Consultation</td></tr><tr><td>Fa0/3</td><td>Phone</td><td><span class="chip v30">VLAN 30</span></td><td>Consultation</td></tr><tr><td>Fa0/4</td><td>Camera</td><td><span class="chip v40">VLAN 40</span></td><td>Consultation</td></tr><tr><td>Fa0/5</td><td>Printer</td><td><span class="chip v70">VLAN 70</span></td><td>Consultation</td></tr><tr><td>Fa0/6-7</td><td>PC</td><td><span class="chip v20">VLAN 20</span></td><td>Emergency</td></tr><tr><td>Fa0/8</td><td>Phone</td><td><span class="chip v30">VLAN 30</span></td><td>Emergency</td></tr><tr><td>Fa0/9</td><td>Camera</td><td><span class="chip v40">VLAN 40</span></td><td>Emergency</td></tr><tr><td>Fa0/10</td><td>Printer</td><td><span class="chip v70">VLAN 70</span></td><td>Emergency</td></tr><tr><td>Fa0/11-12</td><td>PC</td><td><span class="chip v20">VLAN 20</span></td><td>Pharmacy</td></tr><tr><td>Fa0/13</td><td>Phone</td><td><span class="chip v30">VLAN 30</span></td><td>Pharmacy</td></tr><tr><td>Fa0/14</td><td>Camera</td><td><span class="chip v40">VLAN 40</span></td><td>Pharmacy</td></tr><tr><td>Fa0/15</td><td>Printer</td><td><span class="chip v70">VLAN 70</span></td><td>Pharmacy</td></tr><tr><td>Fa0/16</td><td>AP</td><td><span class="chip v60">VLAN 60</span></td><td>Ceiling / corridor</td></tr><tr><td>Gi0/1</td><td>Uplink to SW-C2</td><td>Trunk</td><td>—</td></tr><tr><td>Fa0/17-24</td><td>Unused</td><td>Shutdown</td><td>—</td></tr></table><pre>enable
+conf t
+hostname SW-B2
+vlan 10
+ name Admin
+vlan 20
+ name Medical
+vlan 30
+ name VoIP
+vlan 40
+ name CCTV
+vlan 50
+ name Servers
+vlan 60
+ name WiFi
+vlan 70
+ name Printers
+exit
+interface gi0/1
+ switchport mode trunk
+exit
+interface range fa0/1 - 2
+ switchport mode access
+ switchport access vlan 20
+exit
+interface fa0/3
+ switchport mode access
+ switchport access vlan 30
+exit
+interface fa0/4
+ switchport mode access
+ switchport access vlan 40
+exit
+interface fa0/5
+ switchport mode access
+ switchport access vlan 70
+exit
+interface range fa0/6 - 7
+ switchport mode access
+ switchport access vlan 20
+exit
+interface fa0/8
+ switchport mode access
+ switchport access vlan 30
+exit
+interface fa0/9
+ switchport mode access
+ switchport access vlan 40
+exit
+interface fa0/10
+ switchport mode access
+ switchport access vlan 70
+exit
+interface range fa0/11 - 12
+ switchport mode access
+ switchport access vlan 20
+exit
+interface fa0/13
+ switchport mode access
+ switchport access vlan 30
+exit
+interface fa0/14
+ switchport mode access
+ switchport access vlan 40
+exit
+interface fa0/15
+ switchport mode access
+ switchport access vlan 70
+exit
+interface fa0/16
+ switchport mode access
+ switchport access vlan 60
+exit
+interface range fa0/17 - 24
+ shutdown
+exit
+end
+wr</pre></section></div>
+<footer>Author: Sebastián Rivera Valencia · <a href="https://www.linkedin.com/in/sebastianriveravalencia/">LinkedIn</a> · <a href="https://github.com/SebastianRV22">GitHub</a></footer></main>
+<script>document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.pg").forEach(e=>e.classList.remove("on"));b.classList.add("on");document.getElementById(b.dataset.p).classList.add("on")})</script></body></html>
